@@ -10,4 +10,4 @@ if not exist "%MAVEN_WRAPPER_JAR_PATH%" (
     powershell -Command "(New-Object Net.WebClient).DownloadFile('https://repo.maven.apache.org/maven2/org/apache/maven/wrapper/maven-wrapper/3.2.0/maven-wrapper-3.2.0.jar', '%MAVEN_WRAPPER_JAR_PATH%')"
 )
 
-java -cp "%MAVEN_WRAPPER_JAR_PATH%" org.apache.maven.wrapper.MavenWrapperMain %*
+java -Dmaven.multiModuleProjectDirectory="%MAVEN_PROJECTBASEDIR%" -cp "%MAVEN_WRAPPER_JAR_PATH%" org.apache.maven.wrapper.MavenWrapperMain %*
