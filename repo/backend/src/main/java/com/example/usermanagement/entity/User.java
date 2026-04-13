@@ -1,31 +1,36 @@
 package com.example.usermanagement.entity;
 
-import com.baomidou.mybatisplus.annotation.IdType;
-import com.baomidou.mybatisplus.annotation.TableId;
-import com.baomidou.mybatisplus.annotation.TableLogic;
-import com.baomidou.mybatisplus.annotation.TableName;
+import jakarta.persistence.*;
+import org.hibernate.annotations.SQLDelete;
+import org.hibernate.annotations.Where;
+
 import java.time.LocalDateTime;
 
-@TableName("users")
+@Entity
+@Table(name = "users")
+@SQLDelete(sql = "UPDATE users SET deleted = 1 WHERE id = ?")
+@Where(clause = "deleted = 0")
 public class User {
-    @TableId(type = IdType.AUTO)
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    
+
     private String username;
-    
+
     private String password;
-    
+
     private String email;
-    
+
     private String role;
-    
+
     private String status;
-    
-    @TableLogic
+
     private Integer deleted;
-    
+
+    @Column(name = "created_time")
     private LocalDateTime createdTime;
-    
+
+    @Column(name = "updated_time")
     private LocalDateTime updatedTime;
 
     public Long getId() {
