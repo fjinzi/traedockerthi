@@ -1,31 +1,37 @@
 package com.example.usermanagement.entity;
 
-import com.baomidou.mybatisplus.annotation.IdType;
-import com.baomidou.mybatisplus.annotation.TableId;
-import com.baomidou.mybatisplus.annotation.TableLogic;
-import com.baomidou.mybatisplus.annotation.TableName;
+import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
-@TableName("users")
+@Entity
+@Table(name = "users")
 public class User {
-    @TableId(type = IdType.AUTO)
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     
+    @Column(unique = true, nullable = false, length = 50)
     private String username;
     
+    @Column(nullable = false, length = 100)
     private String password;
     
+    @Column(length = 100)
     private String email;
     
+    @Column(length = 20)
     private String role;
     
+    @Column(length = 20)
     private String status;
     
-    @TableLogic
+    @Column(name = "deleted")
     private Integer deleted;
     
+    @Column(name = "created_time")
     private LocalDateTime createdTime;
     
+    @Column(name = "updated_time")
     private LocalDateTime updatedTime;
 
     public Long getId() {
