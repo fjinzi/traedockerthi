@@ -1,31 +1,35 @@
 <template>
   <div class="home-container">
-    <div class="header">
-      <h1>用户管理系统</h1>
-      <div class="user-info">
-        <span>欢迎，{{ user?.username }}</span>
-        <el-button type="danger" size="small" @click="handleLogout">退出登录</el-button>
-      </div>
-    </div>
-    <div class="content">
-      <el-card class="welcome-card">
-        <template #header>
-          <div class="card-header">
-            <span>欢迎使用用户管理系统</span>
-          </div>
-        </template>
-        <div class="welcome-content">
-          <el-result icon="success" title="登录成功" sub-title="您已成功登录系统，可以开始使用各项功能">
-            <template #extra>
-              <el-button type="primary" @click="handleTestApi">测试后端 API</el-button>
-            </template>
-          </el-result>
-          <div v-if="testResult" class="test-result">
-            <h3>API 测试结果：</h3>
-            <pre>{{ testResult }}</pre>
-          </div>
+    <div class="home-box">
+      <div class="header">
+        <h1 class="title">用户管理系统</h1>
+        <div class="user-info">
+          <span class="welcome-text">欢迎，{{ user?.username }}</span>
+          <el-button type="danger" size="small" @click="handleLogout">退出登录</el-button>
         </div>
-      </el-card>
+      </div>
+      
+      <div class="content">
+        <el-result
+          icon="success"
+          title="登录成功"
+          sub-title="您已成功登录系统，可以开始使用各项功能"
+        >
+          <template #extra>
+            <el-button type="primary" @click="handleTestApi">测试后端 API</el-button>
+          </template>
+        </el-result>
+        
+        <div v-if="testResult" class="test-result">
+          <h3>API 测试结果：</h3>
+          <pre>{{ testResult }}</pre>
+        </div>
+      </div>
+      
+      <div class="footer">
+        <p>当前用户角色：{{ user?.role }}</p>
+        <p>账号状态：{{ user?.status === 'active' ? '正常' : '禁用' }}</p>
+      </div>
     </div>
   </div>
 </template>
@@ -79,22 +83,34 @@ const handleTestApi = async () => {
 
 <style scoped>
 .home-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
   min-height: 100vh;
-  background: #f5f7fa;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.home-box {
+  width: 600px;
+  padding: 40px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
 }
 
 .header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 20px 40px;
-  background: white;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding-bottom: 20px;
+  border-bottom: 1px solid #eee;
+  margin-bottom: 20px;
 }
 
-.header h1 {
-  color: #409eff;
+.title {
+  color: #333;
   font-size: 24px;
+  margin: 0;
 }
 
 .user-info {
@@ -103,22 +119,14 @@ const handleTestApi = async () => {
   gap: 15px;
 }
 
+.welcome-text {
+  color: #666;
+  font-size: 14px;
+}
+
 .content {
-  padding: 40px;
-}
-
-.welcome-card {
-  max-width: 800px;
-  margin: 0 auto;
-}
-
-.card-header {
-  font-weight: bold;
-  font-size: 16px;
-}
-
-.welcome-content {
   text-align: center;
+  padding: 20px 0;
 }
 
 .test-result {
@@ -129,11 +137,32 @@ const handleTestApi = async () => {
   text-align: left;
 }
 
+.test-result h3 {
+  margin-bottom: 10px;
+  color: #333;
+  font-size: 14px;
+}
+
 .test-result pre {
   background: #2d2d2d;
   color: #f8f8f2;
   padding: 15px;
   border-radius: 5px;
   overflow-x: auto;
+  font-size: 12px;
+  margin: 0;
+}
+
+.footer {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #eee;
+  text-align: center;
+}
+
+.footer p {
+  margin: 5px 0;
+  color: #666;
+  font-size: 14px;
 }
 </style>
